@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黑话生成器 · Buzzword Generator</title>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --card: #151922;
+    --line: #232a38;
+    --text: #e9edf5;
+    --muted: #8b95a8;
+    --accent: #5b8cff;
+    --warn: #ffb23c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px;
+  }
+  .wrap { width: 100%; max-width: 760px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+  .styles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .styles button {
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .styles button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .out {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    min-height: 220px;
+    white-space: pre-wrap;
+    font-size: 16px;
+    line-height: 1.9;
+  }
+  .out .buzz { color: var(--text); }
+  .out .plain { color: var(--warn); }
+  .row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .row button {
+    background: var(--accent);
+    border: 0;
+    color: #fff;
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .row button.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>黑话生成器</h1>
+  <div class="sub">选一种风格，点生成，再点复制。全部在浏览器里跑，不联网、不上传。</div>
+
+  <div class="styles" id="styles"></div>
+  <div class="out" id="out">点「生成」开始。</div>
+
+  <div class="row">
+    <button id="gen">生成</button>
+    <button id="copy" class="ghost">复制</button>
+  </div>
+  <div class="hint" id="hint"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
